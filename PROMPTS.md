@@ -105,4 +105,11 @@
 **19:18 · claude**
 
 > Task 1 only. Create pure functions addFavorite(list: Meal[], meal: Meal): Meal[] (no duplicates) and isFavorite(list: Meal[], id: string): boolean in src/utils/favorites.ts. Create src/components/FavoriteButton.tsx with an interface for props: onAdd: () => void and isFavorite: boolean. In RecipeDetailPage.tsx, hold a favorites state and a handleAddFavorite function, and pass it to FavoriteButton as a callback prop. Do NOT use localStorage yet. Do not create MAKEUP.md. Explain in 3 sentences. Do not commit.
+
+ 
 > **בדקתי בעצמי:** לחצתי על כפתור המועדפים בעמוד מתכון, הוא השתנה ל"במועדפים" ונהיה מושבת.
+**19:33 · claude**
+
+> Task 2 only. Make favorites persist. In RecipeDetailPage: load the saved list from localStorage on mount, and in handleAddFavorite use addFavorite, then save with localStorage.setItem('favorites', JSON.stringify(...)). Store full Meal objects, because FavoritesPage renders RecipeCard from them. Do not change FavoritesPage.tsx. Do not create MAKEUP.md. Explain in 3 sentences. Do not commit.
+ 
+ > **בדקתי בעצמי:** הוספתי שני מתכונים למועדפים, הם מופיעים בעמוד המועדפים גם אחרי רענון.

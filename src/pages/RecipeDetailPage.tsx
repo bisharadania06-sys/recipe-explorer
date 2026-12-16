@@ -12,9 +12,16 @@ export const RecipeDetailPage: React.FC = () => {
   const [loading, setLoading] = useState<boolean>(true);
   const [favorites, setFavorites] = useState<Meal[]>([]);
 
+  useEffect(() => {
+    const stored: Meal[] = JSON.parse(localStorage.getItem('favorites') || '[]');
+    setFavorites(stored);
+  }, []);
+
   const handleAddFavorite = () => {
     if (meal) {
-      setFavorites((prev) => addFavorite(prev, meal));
+      const updated = addFavorite(favorites, meal);
+      setFavorites(updated);
+      localStorage.setItem('favorites', JSON.stringify(updated));
     }
   };
 
