@@ -113,3 +113,9 @@
 > Task 2 only. Make favorites persist. In RecipeDetailPage: load the saved list from localStorage on mount, and in handleAddFavorite use addFavorite, then save with localStorage.setItem('favorites', JSON.stringify(...)). Store full Meal objects, because FavoritesPage renders RecipeCard from them. Do not change FavoritesPage.tsx. Do not create MAKEUP.md. Explain in 3 sentences. Do not commit.
  
  > **בדקתי בעצמי:** הוספתי שני מתכונים למועדפים, הם מופיעים בעמוד המועדפים גם אחרי רענון.
+
+**20:11 · claude**
+
+> Task 4 only. Create src/utils/favorites.test.ts with Vitest tests for addFavorite and isFavorite (used by RecipeDetailPage): adds a meal, does not add a duplicate, isFavorite returns true/false. Do not change other files. Do not touch MAKEUP.md. Do not commit.
+
+> **בדקתי בעצמי:** הרצתי npm test ו-npm run test:ui, כל 10 הבדיקות עוברות.
