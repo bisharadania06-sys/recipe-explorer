@@ -3,11 +3,20 @@ import React, { useState, useEffect } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import { getMealById } from '../services/mealService';
 import type { Meal } from '../types';
+import { FavoriteButton } from '../components/FavoriteButton';
+import { addFavorite, isFavorite } from '../utils/favorites';
 
 export const RecipeDetailPage: React.FC = () => {
   const { id } = useParams<{ id: string }>();
   const [meal, setMeal] = useState<Meal | null>(null);
   const [loading, setLoading] = useState<boolean>(true);
+  const [favorites, setFavorites] = useState<Meal[]>([]);
+
+  const handleAddFavorite = () => {
+    if (meal) {
+      setFavorites((prev) => addFavorite(prev, meal));
+    }
+  };
 
   useEffect(() => {
     const fetchMealDetails = async () => {
@@ -34,6 +43,8 @@ export const RecipeDetailPage: React.FC = () => {
       <p style={{ color: '#555' }}>
         <strong>קטגוריה:</strong> {meal.strCategory} | <strong>אזור:</strong> {meal.strArea}
       </p>
+
+      <FavoriteButton onAdd={handleAddFavorite} isFavorite={isFavorite(favorites, meal.idMeal)} />
 
       <img
         src={meal.strMealThumb}
